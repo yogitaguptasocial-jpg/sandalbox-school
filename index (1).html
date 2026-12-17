@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandalbox Schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#3599b7;--blue-d:#35316f;--purple:#35316f;--yellow:#b28056;--ink:#35316f;--mute:#6b6a8f;--bg:#f7f5ef;--card:#fff;--line:#e6e3d8;--lav:#e9e9f8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"DM Sans",sans-serif;letter-spacing:-.02em;font-weight:700;line-height:1.2;margin:0 0 .5em;font-weight:600}
+h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{font-size:1.2rem}
+a{color:var(--blue-d)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.bar{max-width:1120px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.25rem;color:var(--blue-d);text-decoration:none;margin-right:auto}
+.logo img{height:46px;width:auto}.logo b{line-height:1.1}.logo small{display:block;font-weight:500;font-size:.75rem;color:var(--mute)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:6px 12px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem}
+nav a:hover{background:var(--bg)}nav a[aria-current=page]{background:var(--blue-d);color:#fff}
+.wrap{max-width:1120px;margin:auto;padding:36px 20px}
+.hero{background:linear-gradient(135deg,#35316f,#3599b7);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding:72px 20px}
+.hero p{max-width:640px;font-size:1.15rem}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:var(--yellow);opacity:.9;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;margin:6px 8px 6px 0;position:relative;z-index:1}
+.btn.y{background:#fff;color:var(--blue-d)}.btn.y:hover{background:var(--lav)}.btn.w{background:transparent;color:#fff;border:2px solid #fff}.btn.b{background:var(--blue-d);color:#fff}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:block;text-decoration:none;color:inherit}
+a.card:hover,button.card:hover{border-color:var(--purple);transform:translateY(-3px);transition:.2s}
+.ph{background:repeating-linear-gradient(45deg,#e9e9f8,#e9e9f8 10px,#f3f2fa 10px,#f3f2fa 20px);border-radius:12px;aspect-ratio:16/10;display:grid;place-items:center;color:var(--mute);font-size:.9rem;text-align:center;padding:8px;margin-bottom:12px;width:100%;border:0}
+img.ph{object-fit:cover;background:none}
+.tag{display:inline-block;background:var(--lav);color:var(--purple);border-radius:99px;padding:2px 12px;font-size:.85rem;font-weight:700;margin:0 6px 6px 0}
+.tag.y{background:#f3e6d8;color:#7a4a22}.tag.g{background:#dff5e6;color:#17663a}.tag.r{background:#ffe1e1;color:#8a1f1f}
+.note{background:#f8efe4;border:2px dashed var(--yellow);border-radius:14px;padding:12px 16px;margin:18px 0;font-size:.95rem}
+.sec{margin-bottom:48px}
+.lead{color:var(--mute);max-width:700px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 24px}
+.filters select,.chip{padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+.num{font-weight:700;font-size:2.6rem;color:var(--purple);line-height:1}
+.c1{border-top:6px solid var(--blue)}.c2{border-top:6px solid var(--purple)}.c3{border-top:6px solid var(--yellow)}.c4{border-top:6px solid #355c8c}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:640px;margin:20px auto;position:relative}
+.map button{text-align:left;font:inherit}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--yellow);border-radius:50%;width:92px;height:92px;display:grid;place-items:center;font-weight:700;text-align:center;font-size:.95rem;z-index:2;border:4px solid var(--bg)}
+.map .card[aria-pressed=true]{border-color:var(--blue-d);background:var(--lav)}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.steps button{flex:1 1 150px;padding:14px;border-radius:14px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.steps button[aria-selected=true]{background:var(--purple);color:#fff;border-color:var(--purple)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:8px}
+.bars{display:flex;align-items:flex-end;gap:18px;height:200px;margin-top:14px}
+.bars div{flex:1;background:linear-gradient(var(--purple),var(--blue));border-radius:10px 10px 0 0;color:#fff;text-align:center;font-weight:700;font-size:1.4rem;padding-top:6px;transform-origin:bottom;animation:grow .9s ease-out}
+@keyframes grow{from{transform:scaleY(0)}}
+.bl{display:flex;gap:10px;margin:6px 0 0}.bl span{flex:1;text-align:center;font-size:.85rem;font-weight:700}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--lav)}
+.tablewrap{overflow-x:auto}
+.back{display:inline-block;margin-bottom:14px;font-weight:700}
+dialog{border:0;border-radius:18px;padding:20px;max-width:min(560px,92vw)}dialog::backdrop{background:#0008}
+footer{background:var(--blue-d);color:#d9defc;margin-top:40px}footer .wrap{padding:28px 20px;font-size:.95rem}
+@media(max-width:600px){.map{grid-template-columns:1fr}.hub{display:none}.hero:after{width:150px;height:150px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="logo" href="#/home" aria-label="Sandalbox Schools, home"><img src="images/peepul-logo.png" alt="Peepul"><b>Sandalbox Schools</b></a>
+<nav aria-label="Main" id="nav"></nav>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<footer><div class="wrap">Sandalbox Schools documents the Sandalbox Model pilot across 10 schools in Madhya Pradesh. Content is managed by the Peepul team. Visitors can view and explore only; there is no public upload or editing.</div></footer>
+<dialog id="dlg"><div id="dlgbody"></div><button class="btn b" onclick="dlg.close()">Close</button></dialog>
+
+<script>
+/* =====================================================================
+   CONTENT – edit this block to update the site. Everything marked
+   "sample" or "[...]" is a placeholder, not verified information.
+   Add real photos to an /images folder and set the `photo` field.
+   ===================================================================== */
+const TBA = "[Placeholder: to be added by the Peepul team]";
+const GROUPS = [
+  {key:"Sandipani Vidyalaya", n:3},
+  {key:"PM SHRI", n:3},
+  {key:"Samagra Shiksha", n:2},
+  {key:"CPD", n:2}
+];
+const SCHOOLS = [];
+GROUPS.forEach(g=>{for(let i=1;i<=g.n;i++){SCHOOLS.push({
+  id:"s"+(SCHOOLS.length+1), group:g.key,
+  name:`${g.key} – Sample School ${i}`, location:"[District, Madhya Pradesh: to be added]",
+  photo:"", // e.g. "images/school1.jpg"
+  intro:TBA, interventions:["Innovation Club (implemented across all 10 schools)", "[Other interventions: to be added]"],
+  activities:TBA, participation:TBA, voices:TBA, innovations:TBA, learnings:TBA
+})}});
+
+const COMPONENTS = [
+ {t:"Curriculum",c:"c1",i:"📘",d:"Trial and refine curriculum to strengthen student learning and competency development."},
+ {t:"Teacher Capacity Building",c:"c2",i:"🧑‍🏫",d:"Build teacher knowledge, confidence and capacity to implement the programme effectively."},
+ {t:"Assessment",c:"c3",i:"📝",d:"Use assessments and classroom evidence to understand student learning, and whether students can independently apply their foundational skills and reasoning."},
+ {t:"Student Innovation Ecosystem",c:"c4",i:"💡",d:"Create opportunities for students to identify real-world problems and develop solutions through innovation, AI and coding activities."}
+];
+
+const JOURNEY = [
+ ["Identify a Problem","Students look around their school and community and name a problem that matters to them."],
+ ["Imagine a Solution","Students discuss ideas and decide what a good solution could look like."],
+ ["Build a Prototype","Students use AI tools and coding to make an app or prototype, with teachers facilitating."],
+ ["Test and Improve","Students try the prototype, gather feedback and make it better."],
+ ["Showcase","Students present their work to peers, teachers and visitors."]
+];
+
+const CLUB_TABS = {
+ "Hour of AI":"[Placeholder: describe how Hour of AI is run in the schools, who takes part and what students do.]",
+ "Career Tours":"[Placeholder: describe the Career Tours, who is visited and what students learn.]",
+ "Coding and AI activities":"[Placeholder: describe the coding and AI activities students take part in.]",
+ "Codeathon":"Codeathon moves through four levels: school-level competitions, then district, then division, and finally state-level. [Placeholder: add dates, rules and judging details once confirmed.]"
+};
+
+const PRACTICES = [ // all SAMPLE entries
+ {id:"p1",title:"Sample: Student problem wall",school:"s1",theme:"Student innovation",intervention:"Innovation Club"},
+ {id:"p2",title:"Sample: Peer teacher circles",school:"s4",theme:"Teacher capacity",intervention:"Teacher Capacity Building"},
+ {id:"p3",title:"Sample: Weekly learning check",school:"s7",theme:"Assessment",intervention:"Assessment"}
+];
+const PQ = ["What problem was identified?","What intervention was introduced?","How was it implemented?","What was the role of teachers and students?","What changed?","What did the school learn?","Can another school replicate this practice?"];
+
+const STORIES = [ // all SAMPLE entries
+ {id:"t1",title:"Sample student story",type:"Student stories"},
+ {id:"t2",title:"Sample teacher experience",type:"Teacher experiences"},
+ {id:"t3",title:"Sample school transformation story",type:"School stories"},
+ {id:"t4",title:"Sample student innovation",type:"Student innovations"}
+];
+const GALLERY = [ // photo/video slots
+ {t:"Innovation Club session",src:""},{t:"Codeathon",src:""},{t:"Career Tour",src:""},
+ {t:"Teacher workshop",src:""},{t:"Hour of AI",src:""},{t:"Classroom activity",src:""}
+];
+
+const RESOURCES = [ // all SAMPLE entries; set `file` to a real path to enable download
+ {t:"Sample curriculum guide",cat:"Curriculum and learning materials",type:"Guide",grade:"Primary",file:""},
+ {t:"Sample teacher development module",cat:"Teacher development",type:"Module",grade:"All grades",file:""},
+ {t:"Sample assessment framework",cat:"Assessment tools and frameworks",type:"Framework",grade:"Upper primary",file:""},
+ {t:"Sample Innovation Club guide",cat:"Innovation Club guides",type:"Guide",grade:"Upper primary",file:""},
+ {t:"Sample AI and coding starter",cat:"AI and coding resources",type:"Worksheet",grade:"Secondary",file:""},
+ {t:"Sample case study",cat:"Case studies and documentation",type:"Case study",grade:"All grades",file:""},
+ {t:"Sample replication guide",cat:"Replication guides and key learnings",type:"Guide",grade:"All grades",file:""}
+];
+
+const EVIDENCE = [ // status: Baseline | Ongoing | Proposed | Demonstrated
+ ["Student learning and assessment findings","Proposed"],
+ ["Teacher capacity-building progress","Proposed"],
+ ["Classroom observations","Proposed"],
+ ["Student participation","Proposed"],
+ ["Innovation projects and prototypes","Proposed"],
+ ["Key learnings and areas for improvement","Proposed"]
+];
+/* ===================== end of content ===================== */
+
+const $=s=>document.querySelector(s), main=$("#main");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NAV=[["home","Home"],["model","The Model"],["schools","Our 10 Schools"],["clubs","Innovation Clubs"],["practices","Practices"],["stories","Stories"],["resources","Resources"],["evidence","Evidence"]];
+const photo=(src,label)=>src?`<img class="ph" src="${esc(src)}" alt="${esc(label)}">`:`<div class="ph" role="img" aria-label="Photo placeholder">Photo placeholder: ${esc(label)}</div>`;
+const sample=`<div class="note"><b>Sample content.</b> Everything on this page is an example or placeholder until verified information is added.</div>`;
+const schoolName=id=>(SCHOOLS.find(s=>s.id===id)||{}).name||"";
+
+function filterBar(defs){ // defs: [id,label,options]
+  return `<div class="filters" role="group" aria-label="Filters">`+defs.map(([id,l,o])=>
+   `<label>${l} <select id="${id}"><option value="">All</option>${o.map(x=>`<option value="${esc(x[0]||x)}">${esc(x[1]||x)}</option>`).join("")}</select></label>`).join("")+`</div>`;
+}
+
+const pages={
+home(){
+ return `<section class="hero"><div class="wrap">
+  <h1>Sandalbox Schools – Discover. Learn. Innovate. Grow.</h1>
+  <p>Explore the Sandalbox Model: a school transformation initiative across 10 schools in Madhya Pradesh. Discover how schools are strengthening foundational and future-ready skills, building teacher capacity and creating opportunities for students to become confident problem-solvers.</p>
+  <a class="btn y" href="#/schools">Explore the 10 Schools</a><a class="btn w" href="#/model">Discover the Model</a></div></section>
+ <div class="wrap">
+  <div class="sec"><h2>The four parts of the model</h2><div class="grid">${COMPONENTS.map(c=>`<a class="card ${c.c}" href="#/model"><div style="font-size:2rem">${c.i}</div><h3>${c.t}</h3><p>${c.d}</p></a>`).join("")}</div></div>
+  <div class="sec"><h2>Our 10 pilot schools</h2><div class="grid">${GROUPS.map(g=>`<a class="card" href="#/schools?g=${encodeURIComponent(g.key)}"><div class="num" data-count="${g.n}">0</div><h3>${g.key}${g.n>1?" schools":""}</h3></a>`).join("")}</div></div>
+  <div class="sec"><h2>Student activities</h2><p class="lead">Innovation Clubs run in all 10 schools. Students identify real problems and build solutions with AI and coding.</p><a class="btn b" href="#/clubs">See Innovation Clubs</a></div>
+  <div class="sec"><h2>Featured stories</h2>${sample}<div class="grid">${STORIES.slice(0,3).map(storyCard).join("")}</div></div>
+  <div class="sec"><h2>Featured resources</h2>${sample}<div class="grid">${RESOURCES.slice(0,3).map(r=>`<a class="card" href="#/resources"><span class="tag y">${r.type}</span><h3>${r.t}</h3></a>`).join("")}</div></div>
+ </div>`;
+},
+model(){
+ return `<div class="wrap"><h1>About the Sandalbox Model</h1>
+ <p class="lead">Select a part below to see what it does. Together, the four parts connect classroom learning, teacher growth, evidence and student innovation.</p>
+ <div class="map" id="map">${COMPONENTS.map((c,i)=>`<button class="card ${c.c}" aria-pressed="${i==0}" data-i="${i}"><span style="font-size:1.8rem">${c.i}</span><h3>${c.t}</h3></button>`).join("")}<div class="hub" aria-hidden="true">Sandalbox<br>Model</div></div>
+ <div class="panel" id="mdesc" aria-live="polite"></div>
+ <div class="note">The sections below need confirmed text from the programme team. They are editable placeholders, not final wording.</div>
+ <div class="grid">${["Why the model was introduced","Vision and objectives","How the four components work together","What the initiative aims to learn and demonstrate","Long-term vision for replication and scale"].map(t=>`<div class="card"><h3>${t}</h3><p>${TBA}</p></div>`).join("")}</div></div>`;
+},
+schools(q){
+ return `<div class="wrap"><h1>Our 10 Schools</h1>${sample}<p class="lead">School names and locations below are placeholders. Filter by category and open a profile.</p>
+ <div class="filters" role="group" aria-label="School category"><button class="chip" aria-pressed="${!q.g}" data-g="">All (10)</button>${GROUPS.map(g=>`<button class="chip" aria-pressed="${q.g===g.key}" data-g="${esc(g.key)}">${g.key} (${g.n})</button>`).join("")}</div>
+ <div class="grid">${SCHOOLS.filter(s=>!q.g||s.group===q.g).map(s=>`<a class="card" href="#/school/${s.id}">${photo(s.photo,s.name)}<span class="tag">${s.group}</span><h3>${s.name}</h3><p>${s.location}</p></a>`).join("")}</div></div>`;
+},
+school(id){
+ const s=SCHOOLS.find(x=>x.id===id); if(!s) return notFound();
+ const sec=(t,b)=>`<div class="card" style="margin-bottom:14px"><h3>${t}</h3>${b}</div>`;
+ return `<div class="wrap"><a class="back" href="#/schools">← All schools</a><h1>${s.name}</h1><span class="tag">${s.group}</span><span class="tag y">Placeholder profile</span><p>${s.location}</p>
+ ${photo(s.photo,s.name)}
+ ${sec("Introduction",`<p>${s.intro}</p>`)}
+ ${sec("Key interventions",`<ul>${s.interventions.map(i=>`<li>${i}</li>`).join("")}</ul>`)}
+ ${sec("Activities conducted",`<p>${s.activities}</p>`)}
+ ${sec("Student participation and achievements",`<p>${s.participation}</p>`)}
+ ${sec("Teacher and school leader experiences",`<p>${s.voices}</p>`)}
+ ${sec("Innovations and good practices",`<p>${s.innovations}</p>`)}
+ ${sec("Challenges and learnings",`<p>${s.learnings}</p>`)}
+ ${sec("Photos and videos",`<div class="grid">${photo("","Photo slot")}${photo("","Video slot")}</div>`)}</div>`;
+},
+clubs(){
+ return `<div class="wrap"><h1>Innovation Clubs and Student Innovation</h1>
+ <blockquote class="panel" style="font-weight:700;font-size:1.3rem;margin:0 0 24px;border-left:8px solid var(--yellow)">Every child, regardless of their access to technology, grows as a confident creator who can identify problems around them and build solutions.</blockquote>
+ <p class="lead">Innovation Clubs are being implemented across all 10 schools.</p>
+ <div class="grid">${["What are Innovation Clubs?","Why are they important?","How teachers facilitate the process","Examples of student ideas and prototypes"].map(t=>`<div class="card"><h3>${t}</h3><p>${TBA}</p></div>`).join("")}</div>
+ <h2 style="margin-top:36px">The student journey</h2>
+ <div class="steps" role="tablist" id="journey">${JOURNEY.map((j,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${i+1}. ${j[0]}</button>`).join("")}</div>
+ <div class="panel" id="jdesc" aria-live="polite"></div>
+ <h2 style="margin-top:36px">Explore the activities</h2>
+ <div class="steps" role="tablist" id="ctabs">${Object.keys(CLUB_TABS).map((k,i)=>`<button role="tab" aria-selected="${i==0}" data-k="${k}">${k}</button>`).join("")}</div>
+ <div class="panel" id="cdesc" aria-live="polite"></div>
+ <h3 style="margin-top:28px">Codeathon progression</h3>
+ <div class="steps">${["School","District","Division","State"].map((x,i)=>`<div class="card" style="flex:1 1 150px;text-align:center"><b>${x}</b><br>${i<3?"then →":"final"}</div>`).join("")}</div>
+ <h3>Photos and videos</h3><div class="grid">${photo("","Club activity photo")}${photo("","Club activity video")}</div></div>`;
+},
+practices(){
+ return `<div class="wrap"><h1>Practices and Innovations</h1>${sample}
+ ${filterBar([["fs","School",SCHOOLS.map(s=>[s.id,s.name])],["ft","Theme",[...new Set(PRACTICES.map(p=>p.theme))]],["fi","Intervention",[...new Set(PRACTICES.map(p=>p.intervention))]]])}
+ <div class="grid" id="plist"></div></div>`;
+},
+practice(id){
+ const p=PRACTICES.find(x=>x.id===id); if(!p) return notFound();
+ return `<div class="wrap"><a class="back" href="#/practices">← All practices</a><h1>${p.title}</h1>${sample}<p><span class="tag">${p.theme}</span><span class="tag y">${p.intervention}</span><span class="tag">${schoolName(p.school)}</span></p>
+ ${PQ.map(q=>`<div class="card" style="margin-bottom:12px"><h3>${q}</h3><p>${TBA}</p></div>`).join("")}</div>`;
+},
+stories(){
+ return `<div class="wrap"><h1>Stories and Gallery</h1>${sample}
+ <div class="grid">${STORIES.map(storyCard).join("")}</div>
+ <h2 style="margin-top:36px">Gallery</h2><p class="lead">Select a tile to view it larger. Photos and videos will appear here once added.</p>
+ <div class="grid">${GALLERY.map((g,i)=>`<button class="card" data-g="${i}" aria-label="View ${g.t}">${photo(g.src,g.t)}<b>${g.t}</b></button>`).join("")}</div></div>`;
+},
+story(id){
+ const s=STORIES.find(x=>x.id===id); if(!s) return notFound();
+ return `<div class="wrap"><a class="back" href="#/stories">← All stories</a><h1>${s.title}</h1>${sample}<span class="tag">${s.type}</span>${photo("","Story photo")}<p>${TBA}</p></div>`;
+},
+resources(){
+ const cats=[...new Set(RESOURCES.map(r=>r.cat))];
+ return `<div class="wrap"><h1>Resources and Learnings</h1>${sample}
+ ${filterBar([["fc","Topic",cats],["ftp","Type",[...new Set(RESOURCES.map(r=>r.type))]],["fg","Grade level",[...new Set(RESOURCES.map(r=>r.grade))]]])}
+ <div class="grid" id="rlist"></div></div>`;
+},
+evidence(){
+ const st={Baseline:"",Ongoing:"y",Proposed:"r",Demonstrated:"g"};
+ return `<div class="wrap"><h1>Evidence and Progress</h1>
+ <div class="note"><b>No results yet.</b> Each area below is marked as proposed. A status changes only when verified data is added.</div>
+ <p>${Object.keys(st).map(k=>`<span class="tag ${st[k]}">${k}</span>`).join("")}</p>
+ <div class="tablewrap"><table><thead><tr><th>Area</th><th>Status</th><th>Data</th></tr></thead><tbody>${EVIDENCE.map(e=>`<tr><td>${e[0]}</td><td><span class="tag ${st[e[1]]}">${e[1]}</span></td><td>${TBA}</td></tr>`).join("")}</tbody></table></div>
+ <h2 style="margin-top:36px">Schools in the pilot</h2><p class="lead">This chart uses only the confirmed school mix. Charts for results will be added when verified data exists.</p>
+ <div class="bars" role="img" aria-label="Schools by category: 3 Sandipani, 3 PM SHRI, 2 Samagra Shiksha, 2 CPD">${GROUPS.map(g=>`<div style="height:${g.n*30+10}%">${g.n}</div>`).join("")}</div>
+ <div class="bl">${GROUPS.map(g=>`<span>${g.key}</span>`).join("")}</div></div>`;
+}};
+function storyCard(s){return `<a class="card" href="#/story/${s.id}">${photo("","Story photo")}<span class="tag y">${s.type}</span><h3>${s.title}</h3></a>`}
+function notFound(){return `<div class="wrap"><h1>Page not found</h1><a class="btn b" href="#/home">Go to Home</a></div>`}
+
+function route(){
+ const [path,qs]=(location.hash.slice(2)||"home").split("?"); const [name,arg]=path.split("/");
+ const q=Object.fromEntries(new URLSearchParams(qs||""));
+ const key=name==="school"&&!arg?"schools":name;
+ const fn=pages[key]||notFound; main.innerHTML=typeof fn==="function"?fn(arg||q,q):fn;
+ if(name==="schools"||!arg) {} 
+ $("#nav").innerHTML=NAV.map(([k,l])=>`<a href="#/${k}" ${k===name||(k==="schools"&&name==="school")||(k==="practices"&&name==="practice")||(k==="stories"&&name==="story")?'aria-current="page"':""}>${l}</a>`).join("");
+ document.title=(name==="home"?"":NAV.find(n=>n[0]===name)?.[1]+" – ")+"Sandalbox Schools";
+ window.scrollTo(0,0); wire(name,q);
+}
+function wire(name,q){
+ if(name==="schools") main.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{location.hash="#/schools"+(b.dataset.g?"?g="+encodeURIComponent(b.dataset.g):"")});
+ if(name==="home") main.querySelectorAll("[data-count]").forEach(el=>{let n=+el.dataset.count,i=0;const t=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(t)},250)});
+ if(name==="model"){const show=i=>{main.querySelectorAll("#map button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i));$("#mdesc").innerHTML=`<h3>${COMPONENTS[i].t}</h3><p>${COMPONENTS[i].d}</p>`};show(0);main.querySelectorAll("#map button").forEach(b=>b.onclick=()=>show(b.dataset.i))}
+ if(name==="clubs"){
+  const tabs=(sel,out,fn)=>{const bs=main.querySelectorAll(sel+" button");const go=b=>{bs.forEach(x=>x.setAttribute("aria-selected",x===b));$(out).innerHTML=fn(b)};bs.forEach(b=>b.onclick=()=>go(b));go(bs[0])};
+  tabs("#journey","#jdesc",b=>`<h3>${JOURNEY[b.dataset.i][0]}</h3><p>${JOURNEY[b.dataset.i][1]}</p>`);
+  tabs("#ctabs","#cdesc",b=>`<h3>${b.dataset.k}</h3><p>${CLUB_TABS[b.dataset.k]}</p>`);
+ }
+ if(name==="practices"){const draw=()=>{const [s,t,i]=["fs","ft","fi"].map(id=>$("#"+id).value);const l=PRACTICES.filter(p=>(!s||p.school===s)&&(!t||p.theme===t)&&(!i||p.intervention===i));
+  $("#plist").innerHTML=l.length?l.map(p=>`<a class="card" href="#/practice/${p.id}"><span class="tag y">Example</span><h3>${p.title}</h3><p>${p.theme} · ${schoolName(p.school)}</p></a>`).join(""):`<p>No practices match these filters. Clear a filter to see more.</p>`};
+  main.querySelectorAll("select").forEach(s=>s.onchange=draw);draw()}
+ if(name==="resources"){const draw=()=>{const [c,t,g]=["fc","ftp","fg"].map(id=>$("#"+id).value);const l=RESOURCES.filter(r=>(!c||r.cat===c)&&(!t||r.type===t)&&(!g||r.grade===g));
+  $("#rlist").innerHTML=l.length?l.map(r=>`<div class="card"><span class="tag y">${r.type}</span><span class="tag">${r.grade}</span><h3>${r.t}</h3><p>${r.cat}</p>${r.file?`<a class="btn b" href="${esc(r.file)}" download>Download</a>`:`<button class="btn b" disabled style="opacity:.5">File not added yet</button>`}</div>`).join(""):`<p>No resources match these filters. Clear a filter to see more.</p>`};
+  main.querySelectorAll("select").forEach(s=>s.onchange=draw);draw()}
+ if(name==="stories") main.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=GALLERY[b.dataset.g];$("#dlgbody").innerHTML=`<h3>${g.t}</h3>${photo(g.src,g.t)}`;dlg.showModal()});
+}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
